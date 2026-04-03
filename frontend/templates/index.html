@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Hub</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-robot"></i> AI Hub
+            </div>
+            <nav>
+                <ul>
+                    <li class="active" data-target="chat-section"><i class="fas fa-comments"></i> Chat</li>
+                    <li data-target="status-section"><i class="fas fa-signal"></i> Status</li>
+                    <li data-target="settings-section"><i class="fas fa-cog"></i> Settings</li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <p><i class="fas fa-map-marker-alt"></i> Kelowna, BC</p>
+                <p><i class="fas fa-shield-alt"></i> ProtonVPN: <span id="vpn-status">Checking...</span></p>
+            </div>
+        </aside>
+
+        <main class="content">
+            <section id="chat-section" class="active">
+                <header>
+                    <h2>Personal AI Agent Hub</h2>
+                    <div class="model-selector">
+                        <label><input type="checkbox" value="openai" checked> OpenAI</label>
+                        <label><input type="checkbox" value="grok"> Grok</label>
+                        <label><input type="checkbox" value="gemini"> Gemini</label>
+                        <label><input type="checkbox" value="claude"> Claude</label>
+                    </div>
+                </header>
+                <div id="chat-container" class="chat-container">
+                    <!-- Messages will appear here -->
+                </div>
+                <div class="input-area">
+                    <input type="text" id="user-input" placeholder="Type your message here...">
+                    <button id="send-btn"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </section>
+
+            <section id="status-section">
+                <h2>System Status</h2>
+                <div class="status-grid">
+                    <div class="status-card">
+                        <h3><i class="fas fa-microchip"></i> IoT Devices</h3>
+                        <p>Raspberry Pi: <span class="status-offline">Offline</span></p>
+                        <p>Arduino: <span class="status-offline">Offline</span></p>
+                    </div>
+                    <div class="status-card">
+                        <h3><i class="fas fa-motorcycle"></i> Harley-Davidson</h3>
+                        <p>OBD2: <span class="status-offline">Disconnected</span></p>
+                    </div>
+                    <div class="status-card">
+                        <h3><i class="fas fa-envelope"></i> Communication</h3>
+                        <p>SMS (Twilio): <span id="twilio-status" class="status-offline">Checking...</span></p>
+                        <p>Email: <span class="status-online">Ready</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="settings-section">
+                <h2>API Key Management</h2>
+                <form id="settings-form">
+                    <div class="form-group">
+                        <label>OpenAI API Key</label>
+                        <input type="password" name="OPENAI_API_KEY" placeholder="sk-...">
+                    </div>
+                    <div class="form-group">
+                        <label>Grok API Key</label>
+                        <input type="password" name="GROK_API_KEY" placeholder="Enter key...">
+                    </div>
+                    <div class="form-group">
+                        <label>Gemini API Key</label>
+                        <input type="password" name="GEMINI_API_KEY" placeholder="Enter key...">
+                    </div>
+                    <div class="form-group">
+                        <label>Claude API Key</label>
+                        <input type="password" name="CLAUDE_API_KEY" placeholder="Enter key...">
+                    </div>
+                    <div class="form-group">
+                        <label>Twilio Account SID</label>
+                        <input type="text" name="TWILIO_ACCOUNT_SID" placeholder="AC...">
+                    </div>
+                    <div class="form-group">
+                        <label>Twilio Auth Token</label>
+                        <input type="password" name="TWILIO_AUTH_TOKEN" placeholder="Token...">
+                    </div>
+                    <div class="form-group">
+                        <label>Twilio Phone Number</label>
+                        <input type="text" name="TWILIO_PHONE_NUMBER" placeholder="+1...">
+                    </div>
+                    <div class="form-group">
+                        <label>User Phone Number</label>
+                        <input type="text" name="USER_PHONE_NUMBER" placeholder="+1...">
+                    </div>
+                    <button type="submit" class="save-btn">Save Settings</button>
+                </form>
+            </section>
+        </main>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>

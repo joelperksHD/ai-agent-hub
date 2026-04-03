@@ -1,0 +1,8 @@
+flask
+flask-cors
+python-dotenv
+openai
+flask-sqlalchemy
+requests
+twilio
+gunicorn
